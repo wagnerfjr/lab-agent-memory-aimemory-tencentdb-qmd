@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N010
+date: 2026-02-09
+agent: comercial
+tenant: T5
+user: nunes
+title: Contratação da livraria
+noise: true
+turns:
+- role: user
+  content: Boa tarde, sou o Fábio Nunes, da Livraria Página Nova. Quero contratar.
+- role: assistant
+  content: Boa tarde, Fábio! Seu contrato fica como NMB-2L67, no plano Essencial.
+- role: user
+  content: 'Vou te contar: penso em abrir uma filial em Sorocaba no segundo semestre.'
+- role: assistant
+  content: Anotado, Fábio. Quando a filial em Sorocaba sair, revemos o plano.

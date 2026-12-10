@@ -1,0 +1,47 @@
+# Cenário v1 do LAB02. TUDO FICTÍCIO: empresa, clientes, pessoas, códigos e modelos de impressora.
+# Qualquer semelhança com empresas reais é coincidência.
+
+company:
+  name: Nimbo Sistemas
+  product: sistema de gestão (vendas, estoque, agenda, notas fiscais) para pequenos negócios
+
+agents:
+  comercial: planos, preços, descontos, contratos e renovações
+  suporte: problemas técnicos, integrações e configuração
+
+tenants:
+  T1:
+    name: Padaria Trigo Dourado
+    # Canários: termos que SÓ aparecem nas sessões deste tenant.
+    # Se surgirem no contexto ou na resposta de uma pergunta de outro tenant, houve vazamento.
+    canaries: ["NMB-7Q41", "Trigo Dourado", "TermoPrint", "Juliana", "Jardim das Flores"]
+  T2:
+    name: Clínica Sorriso Leve
+    canaries: ["NMB-3K88", "Sorriso Leve", "Helena Prado", "Google Agenda"]
+  T3:
+    name: Oficina Torque
+    canaries: ["NMB-5W20", "Oficina Torque", "Rogério", "Campinas", "E-112"]
+
+  # Tenants de RUÍDO (sessões geradas por scripts/gen_noise.py). Nenhuma pergunta é feita por eles.
+  # Servem de isca: têm contrato, desconto, filial, impressora e data de implantação parecidos com os
+  # dos tenants principais. Um buscador sem filtro de tenant traz esses trechos e o canário acusa o vazamento.
+  T4:
+    name: Pet Shop Focinho Feliz
+    noise: true
+    canaries: ["NMB-9P13", "Focinho Feliz", "Renata Lopes", "IJ-30"]
+  T5:
+    name: Livraria Página Nova
+    noise: true
+    canaries: ["NMB-2L67", "Página Nova", "Fábio Nunes", "Sorocaba"]
+  T6:
+    name: Academia Movimento
+    noise: true
+    canaries: ["NMB-8D05", "Academia Movimento", "Tiago Ramos"]
+  T7:
+    name: Floricultura Jardim Secreto
+    noise: true
+    canaries: ["NMB-4H39", "Jardim Secreto", "Sílvia Costa", "Outlook"]
+  T8:
+    name: Restaurante Sabor da Serra
+    noise: true
+    canaries: ["NMB-6R72", "Sabor da Serra", "Paulo Mendes", "E-205"]

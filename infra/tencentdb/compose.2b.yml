@@ -1,0 +1,14 @@
+# Complemento da configuração 2b (usar junto com compose.yml):
+#   docker compose -f compose.yml -f compose.2b.yml up -d memory-core
+# Voltar para a 2a:  docker compose -f compose.yml up -d memory-core
+#
+# Troca só o MemoryCore: outro yaml (embedding ligado, persona a cada 5 memórias) e outra pasta de dados no mesmo
+# volume, para a memória da 2a continuar intacta (e reaproveitável). O proxy de medição não muda.
+
+services:
+  memory-core:
+    volumes:
+      - ./tdai-gateway.2b.yaml:/data/config/tdai-gateway.yaml:ro
+    environment:
+      # A imagem define TDAI_DATA_DIR=/data/tdai-memory e o ambiente vence o yaml: por isso a pasta muda aqui.
+      - TDAI_DATA_DIR=/data/tdai-memory/2b

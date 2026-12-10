@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N011
+date: 2026-02-09
+agent: suporte
+tenant: T5
+user: aline
+title: Controle de validade
+noise: true
+turns:
+- role: user
+  content: Tem como o sistema avisar quando caneta tinteiro estiver perto de vencer?
+- role: assistant
+  content: 'Tem: ative Controle de lote em Configurações > Estoque e informe a validade na entrada da mercadoria.'
+- role: user
+  content: E o aviso aparece onde?
+- role: assistant
+  content: No painel inicial, com a lista do que vence nos próximos 7 dias.
+- role: user
+  content: Ativei. Vou testar na próxima entrega.
+- role: assistant
+  content: Combinado.

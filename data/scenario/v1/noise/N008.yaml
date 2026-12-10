@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N008
+date: 2026-02-07
+agent: suporte
+tenant: T2
+user: camila
+title: Novidades da atualização
+noise: true
+turns:
+- role: user
+  content: O sistema mudou de cara hoje, o que aconteceu?
+- role: assistant
+  content: 'Saiu a versão nova: menu lateral reorganizado, busca de itens mais rápida e atalhos de teclado no caixa.'
+- role: user
+  content: Meus cadastros continuam iguais?
+- role: assistant
+  content: Continuam, a atualização não mexe em dados. Só a posição de alguns botões mudou.
+- role: user
+  content: Ufa. Onde ficou o botão de devolução?
+- role: assistant
+  content: Agora fica em Vendas > Ações > Devolver.

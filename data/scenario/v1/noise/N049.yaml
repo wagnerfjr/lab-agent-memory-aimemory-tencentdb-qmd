@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N049
+date: 2026-03-09
+agent: suporte
+tenant: T3
+user: caio
+title: Cadastro de alinhamento
+noise: true
+turns:
+- role: user
+  content: Como eu cadastro um item novo? Quero colocar alinhamento no sistema.
+- role: assistant
+  content: Vá em Cadastros > Itens > Novo. Preencha nome, unidade e preço de venda; o código de barras é opcional.
+- role: user
+  content: E se eu não souber o custo ainda?
+- role: assistant
+  content: Pode deixar o custo em branco e completar depois. O sistema só avisa que a margem fica sem cálculo.
+- role: user
+  content: Pronto, apareceu na lista.
+- role: assistant
+  content: Perfeito. Ele já pode ser vendido no caixa.

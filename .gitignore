@@ -1,0 +1,46 @@
+# LISTA BRANCA: tudo é ignorado por padrão; só sobe o que está liberado abaixo.
+# Motivo: esta pasta guarda notas de trabalho com detalhes do servidor (STATE.md), .env com chaves
+# e eventuais cópias de código/documentação de terceiros.
+# Arquivo novo NÃO entra no git até ser liberado aqui de propósito.
+/*
+!/.gitignore
+!/.env.example
+!/requirements.txt
+!/requirements.lock
+!/README.md
+!/LICENSE
+
+# código do harness, exemplo e dados FICTÍCIOS da régua
+!/src/
+!/scripts/
+!/examples/
+!/data/
+/data/*
+!/data/scenario/
+!/data/evaluation/
+
+# infraestrutura de cada ferramenta (Compose, configs, prompt, proxy, serviço do QMD); sem .env
+!/infra/
+
+# relatórios, achados, artigo e revisões
+!/docs/
+
+# resultados das rodadas e comparativo
+!/results/
+
+# página publicada
+!/site/
+/site/*
+!/site/index.html
+!/.github/
+/.github/*
+!/.github/workflows/
+
+# nunca, mesmo dentro de pastas liberadas
+.env
+*.env.local
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.tmp

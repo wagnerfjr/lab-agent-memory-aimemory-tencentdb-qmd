@@ -1,0 +1,35 @@
+# AI Memory, configuração 1b: liga o LLM só para CONSOLIDAR conversas em páginas.
+# Override sobre o compose.yml (a 1a continua reproduzível sem este arquivo):
+#   docker compose -f compose.yml -f compose.1b.yml up -d
+# Voltar para a 1a:  docker compose -f compose.yml up -d
+#
+# Todas as chaves abaixo foram conferidas no código da v3.7.2 (crates/ai-memory-cli/src/config.rs):
+# o servidor lê AI_MEMORY_* do ambiente e "__" desce um nível ([secao] chave do config.toml).
+# A chave da OpenAI (OPENAI_API_KEY) fica no .env, nunca aqui.
+
+services:
+  ai-memory:
+    environment:
+      # Provedor: Chat Completions da OpenAI com o modelo barato do LAB. Lê OPENAI_API_KEY do ambiente.
+      - AI_MEMORY_LLM_PROVIDER=openai
+      - AI_MEMORY_LLM_MODEL=gpt-6-luna
+      # Raciocínio curto: tokens de raciocínio são cobrados como saída.
+      - AI_MEMORY_LLM_REASONING_EFFORT=low
+      - AI_MEMORY_LLM_MAX_CONCURRENT=2
+      # A fala do agente só entra no evento Stop com esta opção ligada no servidor (opt-in duplo: o cliente
+      # também manda &capture_assistant=1). Corte padrão de 2.000 bytes por fala; subimos para não truncar.
+      - AI_MEMORY_CAPTURE_ASSISTANT=true
+      - AI_MEMORY_ASSISTANT_EXCERPT_MAX_BYTES=16384
+      # Limites da consolidação. O padrão é para modelo de 200k de contexto e 32k de saída; uma conversa nossa
+      # tem ~1-2k tokens. Isto também é teto de gasto por chamada.
+      - AI_MEMORY_CONSOLIDATION__MAX_INPUT_TOKENS=20000
+      - AI_MEMORY_CONSOLIDATION__MAX_OUTPUT_TOKENS=8000
+      - AI_MEMORY_CONSOLIDATION__OUTPUT_LANGUAGE=Brazilian Portuguese
+      # Gastos em segundo plano que vêm LIGADOS por padrão e não usamos:
+      # revisão de auto-improvement de hora em hora e o perfil entre projetos.
+      - AI_MEMORY_AUTO_IMPROVE__SCHEDULER__ENABLED=false
+      - AI_MEMORY_PROFILE__ENABLED=false
+      # Já vêm desligados (deixados explícitos): consolidação automática no fim da sessão, dream, lint com LLM.
+      - AI_MEMORY_CONSOLIDATE_ON_SESSION_END=false
+      - AI_MEMORY_DREAM__ENABLED=false
+      - AI_MEMORY_MAINTENANCE__LINT_LLM_INTERVAL_SECS=0

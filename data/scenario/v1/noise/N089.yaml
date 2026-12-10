@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N089
+date: 2026-03-31
+agent: suporte
+tenant: T2
+user: otávio
+title: Promoção temporária
+noise: true
+turns:
+- role: user
+  content: Quero fazer uma promoção de fio dental só no fim de semana.
+- role: assistant
+  content: Em Preços > Promoções, crie uma regra com o item, o preço promocional e as datas de início e fim.
+- role: user
+  content: Depois volta sozinho ao preço normal?
+- role: assistant
+  content: Volta, quando termina a data de fim. Não precisa lembrar de desfazer.
+- role: user
+  content: Ótimo, criei aqui.
+- role: assistant
+  content: Boas vendas!

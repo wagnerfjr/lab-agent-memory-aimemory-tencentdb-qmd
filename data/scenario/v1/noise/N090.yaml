@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N090
+date: 2026-04-01
+agent: suporte
+tenant: T1
+user: bruno
+title: Cadastro de fornecedor
+noise: true
+turns:
+- role: user
+  content: Preciso cadastrar o moinho que entrega a farinha como fornecedor.
+- role: assistant
+  content: Vá em Cadastros > Fornecedores > Novo. Nome, telefone e prazo de entrega bastam para começar.
+- role: user
+  content: Dá para ligar o fornecedor aos itens que ele entrega?
+- role: assistant
+  content: 'Dá: na aba Itens do fornecedor, marque os produtos. Assim o pedido de compra já sai sugerido.'
+- role: user
+  content: Ótimo, isso vai ajudar nas compras.
+- role: assistant
+  content: Com certeza.

@@ -1,0 +1,76 @@
+# TDAI Gateway (MemoryCore) · LAB02 configuração 2b: ajustada para atendimento (a partir da 2a).
+#
+# Diferenças para a 2a (tdai-gateway.yaml), e só estas:
+#   - persona.triggerEveryN 50 -> 5 (achado 80: com 50 a persona congela na 1ª conversa do cliente)
+#   - embedding ligado: text-embedding-3-small pelo proxy de medição (busca híbrida BM25 + vetor, RRF)
+#   - o prompt L1 de atendimento NÃO fica aqui: é aplicado pela API (/v3/memory-prompt) pelo adaptador
+#   - pasta de dados separada (TDAI_DATA_DIR no compose.2b.yml), para não misturar com a 2a
+#
+# Base da 2a:
+#
+# Partiu de MemoryCore/tdai-gateway.standalone.yaml (tag v2.0.4). Mudanças, e só estas:
+#   - server.host 0.0.0.0 (dentro do contêiner; a porta publicada é só 127.0.0.1)
+#   - data.baseDir no volume do contêiner
+#   - llm aponta para o proxy de medição (meter) com o modelo barato do LAB
+#   - sem a lista upstream.supportedAgents (é do MemoryProxy, que não usamos)
+# Todo o resto (pipeline, extração, persona, recall, BM25, embedding desligado) é o valor de fábrica.
+# Segredos NÃO ficam aqui: TDAI_GATEWAY_API_KEY e TDAI_LLM_API_KEY vêm do ambiente (env vence o yaml).
+
+deployMode: standalone
+stateBackend: "local"
+
+server:
+  port: 8420
+  host: "0.0.0.0"
+
+data:
+  baseDir: "/data/tdai-memory"
+
+llm:
+  baseUrl: "http://meter:8429/v1"
+  apiKey: "${TDAI_LLM_API_KEY}"
+  model: "gpt-6-luna"
+  maxTokens: 4096
+  timeoutMs: 120000
+
+memory:
+  capture:
+    enabled: true
+
+  extraction:
+    enabled: true
+    enableDedup: true
+    maxMemoriesPerSession: 20
+
+  persona:
+    triggerEveryN: 5
+    maxScenes: 15
+    triggerMode: current
+
+  pipeline:
+    everyNConversations: 5
+    enableWarmup: true
+    l1IdleTimeoutSeconds: 600
+    l2DelayAfterL1Seconds: 90
+    l2MinIntervalSeconds: 900
+    l2MaxIntervalSeconds: 3600
+
+  recall:
+    enabled: true
+    maxResults: 5
+    scoreThreshold: 0.3
+    strategy: "hybrid"
+    timeoutMs: 5000
+
+  storeBackend: "sqlite"
+
+  embedding:
+    provider: "openai"
+    baseUrl: "http://meter:8429/v1"
+    apiKey: "${TDAI_LLM_API_KEY}"
+    model: "text-embedding-3-small"
+    dimensions: 1536
+
+  bm25:
+    enabled: true
+    language: "zh"

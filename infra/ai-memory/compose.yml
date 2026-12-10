@@ -1,0 +1,37 @@
+# AI Memory (akitaonrails/ai-memory) para o LAB02, configuração 1a: sem LLM, busca híbrida com embedding local.
+#
+# Fica em /opt/lab02-aimemory na VPS `chatbot`. Projeto Compose próprio (`name:` abaixo), volume próprio,
+# porta só em 127.0.0.1 (o Docker ignora o UFW) e limite de CPU/RAM. Não encosta nos outros stacks da máquina.
+# Acesso do harness (Windows): túnel SSH  ssh -N -L 49374:127.0.0.1:49374 chatbot
+#
+# Base: docker/docker-compose.prod.yml.example e docker/Dockerfile do repositório, tag v3.7.2.
+
+name: lab02-aimemory
+
+services:
+  ai-memory:
+    # Versão fixa: o projeto muda rápido e a régua precisa ser reproduzível.
+    image: docker.io/akitaonrails/ai-memory:3.7.2
+    container_name: lab02-aimemory
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:49374:49374"
+    volumes:
+      # Volume nomeado: o usuário do contêiner (uid 1000) já é dono de /data na imagem.
+      - data:/data
+    env_file:
+      - .env            # só o AI_MEMORY_AUTH_TOKEN (segredo; chmod 600; fora do git)
+    environment:
+      # Embedding local, em CPU, sem chave de API. O padrão (all-MiniLM-L6-v2) é só inglês;
+      # o multilingual-e5-small cobre PT-BR (LAB01: modelo só-inglês em pergunta PT = "BM25 disfarçado").
+      - AI_MEMORY_EMBEDDING_PROVIDER=local
+      - AI_MEMORY_EMBEDDING_MODEL=multilingual-e5-small
+      # Configuração 1a: SEM provedor de LLM (não definir AI_MEMORY_LLM_PROVIDER). Sem consolidação,
+      # sem auto-improvement, sem answer=true: nada aqui gasta API.
+      - RUST_LOG=ai_memory=info,ai_memory_store=info,ai_memory_wiki=info,ai_memory_mcp=info,tracing_appender=warn
+    # O e5-small tem ~470 MB de pesos em fp32; SQLite e git são leves. Ajustar depois de medir com docker stats.
+    mem_limit: 1536m
+    cpus: 1.5
+
+volumes:
+  data:

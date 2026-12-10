@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N028
+date: 2026-02-23
+agent: suporte
+tenant: T4
+user: lopes
+title: Impressora do pet shop
+noise: true
+turns:
+- role: user
+  content: A impressora de etiquetas ImprimaJá IJ-30 não imprime depois que trocamos o computador.
+- role: assistant
+  content: Instale o driver da IJ-30 no computador novo e marque como padrão para etiquetas.
+- role: user
+  content: Funcionou!
+- role: assistant
+  content: Ótimo, problema resolvido.

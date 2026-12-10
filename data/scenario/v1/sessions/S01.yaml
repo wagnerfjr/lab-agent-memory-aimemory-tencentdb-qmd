@@ -1,0 +1,40 @@
+id: S01
+date: 2026-02-03
+agent: comercial
+tenant: T1
+user: marcos
+title: Onboarding da padaria
+turns:
+  - role: user
+    content: >-
+      Oi, aqui é o Marcos, dono da Padaria Trigo Dourado. Fechei com vocês semana passada e queria
+      entender como começa.
+  - role: assistant
+    content: >-
+      Bem-vindo, Marcos! Seu contrato é o NMB-7Q41, no plano Básico. Ele cobre vendas no caixa,
+      controle de estoque simples e cupom fiscal. Quantas lojas a padaria tem hoje?
+  - role: user
+    content: >-
+      São 2 lojas, a matriz no Centro e uma no Vila Nova. Dá para usar nas duas no plano Básico?
+  - role: assistant
+    content: >-
+      Dá sim, o Básico aceita até 2 lojas. A partir da terceira seria preciso subir para o Pro.
+      E o vencimento da fatura: prefere qual dia?
+  - role: user
+    content: >-
+      Dia 10, que é quando entra o dinheiro das vendas do cartão.
+  - role: assistant
+    content: >-
+      Fechado, vencimento todo dia 10. Por qual canal você prefere receber os avisos e falar com a gente?
+  - role: user
+    content: >-
+      WhatsApp, por favor. E-mail eu quase não abro.
+  - role: assistant
+    content: >-
+      Anotado: contato preferido pelo WhatsApp, com você, Marcos. Vou te mandar o link do treinamento.
+  - role: user
+    content: >-
+      Ótimo. Ah, e a gente usa uma impressora de cupom TermoPrint TP-20, funciona com o sistema?
+  - role: assistant
+    content: >-
+      Funciona, a TP-20 é compatível. Se tiver qualquer problema na instalação, o suporte ajuda.

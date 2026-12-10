@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N012
+date: 2026-02-09
+agent: comercial
+tenant: T6
+user: ramos
+title: Dúvida sobre o módulo financeiro
+noise: true
+turns:
+- role: user
+  content: O que o módulo financeiro faz exatamente?
+- role: assistant
+  content: Contas a pagar e a receber, fluxo de caixa e conciliação com o extrato do banco.
+- role: user
+  content: Vou pensar, por enquanto controlo numa planilha.
+- role: assistant
+  content: Sem pressa. Se quiser, fazemos uma demonstração de 20 minutos.

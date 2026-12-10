@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N024
+date: 2026-02-20
+agent: comercial
+tenant: T1
+user: patrícia
+title: Segunda via do boleto
+noise: true
+turns:
+- role: user
+  content: Perdi o boleto da mensalidade deste mês, consegue mandar de novo?
+- role: assistant
+  content: Consigo. Também dá para baixar em Minha conta > Faturas, a qualquer momento.
+- role: user
+  content: Achei lá, obrigado.
+- role: assistant
+  content: Disponha.

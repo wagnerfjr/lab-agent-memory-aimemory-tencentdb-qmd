@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N098
+date: 2026-04-08
+agent: suporte
+tenant: T2
+user: camila
+title: Reajuste de preços em lote
+noise: true
+turns:
+- role: user
+  content: Quero reajustar o preço de uns 13 itens de uma vez. Tem como sem editar um por um?
+- role: assistant
+  content: 'Tem: em Itens, marque os que quer, clique em Ações > Reajustar e informe o novo valor ou a variação.'
+- role: user
+  content: Dá para desfazer se eu errar?
+- role: assistant
+  content: O sistema guarda o histórico de preços; você restaura pela aba Histórico de cada item.
+- role: user
+  content: Ótimo, fiz aqui e deu certo.
+- role: assistant
+  content: Que bom. Os novos preços já valem no caixa.

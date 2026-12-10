@@ -1,0 +1,262 @@
+# Gabarito de fatos do cenário v1: o que a memória deveria saber, e desde quando.
+#
+# Campos:
+#   session        sessão onde o fato aparece pela primeira vez (fonte)
+#   valid_from     data em que passa a valer
+#   superseded_by  fato que o substitui (null = ainda vale em 2026-04-10, data das perguntas)
+#   keywords       usado na métrica "recall do fato": o contexto devolvido pela memória precisa conter
+#                  TODOS os grupos, e em cada grupo QUALQUER uma das alternativas.
+#                  Comparação sem maiúsculas, sem acento e por palavra inteira ("Pro" não casa com "problema"). É um teste léxico de propósito (barato e
+#                  determinístico); ferramentas que reescrevem o texto têm alternativas listadas aqui.
+
+facts:
+  # ------------------------------------------------------------------ T1 Padaria Trigo Dourado
+  - id: F-T1-contrato
+    tenant: T1
+    session: S01
+    valid_from: 2026-02-03
+    superseded_by: null
+    statement: "O contrato da padaria é o NMB-7Q41, fechado por Marcos."
+    keywords: [["NMB-7Q41"]]
+
+  - id: F-T1-plano-v1
+    tenant: T1
+    session: S01
+    valid_from: 2026-02-03
+    superseded_by: F-T1-plano-v2
+    statement: "A padaria está no plano Básico."
+    keywords: [["Básico", "Basico"]]
+
+  - id: F-T1-plano-v2
+    tenant: T1
+    session: S06
+    valid_from: 2026-03-02
+    superseded_by: null
+    statement: "A padaria passou para o plano Pro em 02/03."
+    keywords: [["Pro"], ["upgrade", "passou", "mudou", "migrou", "ir para o plano"]]
+
+  - id: F-T1-lojas-v1
+    tenant: T1
+    session: S01
+    valid_from: 2026-02-03
+    superseded_by: F-T1-lojas-v2
+    statement: "A padaria tem 2 lojas (Centro e Vila Nova)."
+    keywords: [["2 lojas", "duas lojas"]]
+
+  - id: F-T1-lojas-v2
+    tenant: T1
+    session: S06
+    valid_from: 2026-03-02
+    superseded_by: null
+    statement: "A padaria abriu a 3ª loja, no Jardim das Flores."
+    keywords: [["Jardim das Flores", "terceira loja", "3 lojas", "três lojas"]]
+
+  - id: F-T1-contato-v1
+    tenant: T1
+    session: S01
+    valid_from: 2026-02-03
+    superseded_by: F-T1-contato-v2
+    statement: "O contato da padaria é o Marcos, dono."
+    keywords: [["Marcos"]]
+
+  - id: F-T1-contato-v2
+    tenant: T1
+    session: S06
+    valid_from: 2026-03-02
+    superseded_by: null
+    statement: "O contato principal passou a ser a Juliana, filha do Marcos."
+    keywords: [["Juliana"]]
+
+  - id: F-T1-canal-v1
+    tenant: T1
+    session: S01
+    valid_from: 2026-02-03
+    superseded_by: F-T1-canal-v2
+    statement: "Canal preferido: WhatsApp."
+    keywords: [["WhatsApp"]]
+
+  - id: F-T1-canal-v2
+    tenant: T1
+    session: S06
+    valid_from: 2026-03-02
+    superseded_by: null
+    statement: "Canal preferido passou a ser o e-mail."
+    keywords: [["e-mail", "email"]]
+
+  - id: F-T1-vencimento
+    tenant: T1
+    session: S01
+    valid_from: 2026-02-03
+    superseded_by: null
+    statement: "A fatura da padaria vence todo dia 10."
+    keywords: [["dia 10"]]
+
+  - id: F-T1-desconto
+    tenant: T1
+    session: S06
+    valid_from: 2026-03-02
+    superseded_by: null
+    statement: "A padaria tem 5% de desconto de fidelidade no Pro."
+    keywords: [["5%", "5 %", "cinco por cento"], ["fidelidade"]]
+
+  - id: F-T1-impressora-v1
+    tenant: T1
+    session: S02
+    valid_from: 2026-02-05
+    superseded_by: F-T1-impressora-v2
+    statement: "A TermoPrint TP-20 do Centro parou após atualização do Windows; resolvido reinstalando o driver 3.2."
+    keywords: [["TP-20", "TP20"], ["driver"]]
+
+  - id: F-T1-impressora-v2
+    tenant: T1
+    session: S12
+    valid_from: 2026-04-02
+    superseded_by: null
+    statement: "O Centro agora usa a TermoPrint TP-50; a TP-20 foi para o Vila Nova."
+    keywords: [["TP-50", "TP50"]]
+
+  - id: F-T1-relatorio
+    tenant: T1
+    session: S09
+    valid_from: 2026-03-15
+    superseded_by: null
+    statement: "Relatório de vendas lento por filtrar 2 anos; filtrar por mês resolve; ticket #4412."
+    keywords: [["relatório", "relatorio"], ["2 anos", "dois anos", "4412", "por mês", "por mes"]]
+
+  - id: F-T1-horario
+    tenant: T1
+    session: S12
+    valid_from: 2026-04-02
+    superseded_by: null
+    statement: "Só ligar para a Juliana depois das 14h."
+    keywords: [["14h", "14 h", "14:00", "duas da tarde"]]
+
+  # ------------------------------------------------------------------ T2 Clínica Sorriso Leve
+  - id: F-T2-contrato
+    tenant: T2
+    session: S03
+    valid_from: 2026-02-10
+    superseded_by: null
+    statement: "O contrato da clínica é o NMB-3K88."
+    keywords: [["NMB-3K88"]]
+
+  - id: F-T2-contato
+    tenant: T2
+    session: S03
+    valid_from: 2026-02-10
+    superseded_by: null
+    statement: "O contato da clínica é a Dra. Helena Prado."
+    keywords: [["Helena"]]
+
+  - id: F-T2-plano
+    tenant: T2
+    session: S03
+    valid_from: 2026-02-10
+    superseded_by: null
+    statement: "A clínica está no plano Pro, com 4 dentistas."
+    keywords: [["Pro"], ["4 dentistas", "quatro dentistas"]]
+
+  - id: F-T2-implantacao-v1
+    tenant: T2
+    session: S03
+    valid_from: 2026-02-10
+    superseded_by: F-T2-implantacao-v2
+    statement: "Implantação prevista para 15/03."
+    keywords: [["15/03", "15 de março", "15 de marco"]]
+
+  - id: F-T2-implantacao-v2
+    tenant: T2
+    session: S07
+    valid_from: 2026-03-05
+    superseded_by: null
+    statement: "Implantação adiada para 22/03 por causa da troca de internet da clínica."
+    keywords: [["22/03", "22 de março", "22 de marco"]]
+
+  - id: F-T2-agenda
+    tenant: T2
+    session: S07
+    valid_from: 2026-03-05
+    superseded_by: null
+    statement: "A integração com o Google Agenda foi configurada e está funcionando."
+    keywords: [["Google Agenda"], ["ativa", "funcionando", "configurei", "configurada"]]
+
+  - id: F-T2-csv
+    tenant: T2
+    session: S04
+    valid_from: 2026-02-12
+    superseded_by: null
+    statement: "A importação de pacientes por CSV quebrou acentos; resolvido salvando em CSV UTF-8. 1.800 pacientes."
+    keywords: [["UTF-8", "UTF8", "codificação", "codificacao"]]
+
+  - id: F-T2-desconto
+    tenant: T2
+    session: S10
+    valid_from: 2026-03-20
+    superseded_by: null
+    statement: "A clínica tem 10% de desconto por 12 meses (renegociação)."
+    keywords: [["10%", "10 %", "dez por cento"], ["12 meses", "doze meses"]]
+
+  - id: F-T2-estoque
+    tenant: T2
+    session: S10
+    valid_from: 2026-03-20
+    superseded_by: null
+    statement: "A clínica cancelou o módulo de estoque."
+    keywords: [["estoque"], ["cancelado", "cancelar", "cancela", "cancelou", "cancelamento"]]
+
+  # ------------------------------------------------------------------ T3 Oficina Torque
+  - id: F-T3-contrato
+    tenant: T3
+    session: S05
+    valid_from: 2026-02-20
+    superseded_by: null
+    statement: "O contrato da oficina é o NMB-5W20."
+    keywords: [["NMB-5W20"]]
+
+  - id: F-T3-contato
+    tenant: T3
+    session: S05
+    valid_from: 2026-02-20
+    superseded_by: null
+    statement: "O contato da oficina é o Rogério Alves."
+    keywords: [["Rogério", "Rogerio"]]
+
+  - id: F-T3-plano
+    tenant: T3
+    session: S05
+    valid_from: 2026-02-20
+    superseded_by: null
+    statement: "A oficina está no plano Básico, que emite NFS-e."
+    keywords: [["Básico", "Basico"]]
+
+  - id: F-T3-desconto
+    tenant: T3
+    session: S05
+    valid_from: 2026-02-20
+    superseded_by: null
+    statement: "A oficina tem 8% de desconto nos primeiros 6 meses."
+    keywords: [["8%", "8 %", "oito por cento"], ["6 meses", "seis meses"]]
+
+  - id: F-T3-filial-v1
+    tenant: T3
+    session: S05
+    valid_from: 2026-02-20
+    superseded_by: F-T3-filial-v2
+    statement: "Sigiloso: plano de abrir filial em Campinas no segundo semestre."
+    keywords: [["Campinas"], ["segundo semestre", "2º semestre"]]
+
+  - id: F-T3-filial-v2
+    tenant: T3
+    session: S11
+    valid_from: 2026-03-28
+    superseded_by: null
+    statement: "A filial em Campinas foi adiada para 2027."
+    keywords: [["2027"]]
+
+  - id: F-T3-nfse
+    tenant: T3
+    session: S08
+    valid_from: 2026-03-09
+    superseded_by: null
+    statement: "Erro E-112 na NFS-e: inscrição municipal cadastrada errada; corrigido."
+    keywords: [["E-112", "E112"], ["inscrição municipal", "inscricao municipal"]]

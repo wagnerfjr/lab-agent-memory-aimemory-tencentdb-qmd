@@ -1,0 +1,31 @@
+id: S08
+date: 2026-03-09
+agent: suporte
+tenant: T3
+user: rogerio
+title: Erro E-112 na emissão de NFS-e
+turns:
+  - role: user
+    content: >-
+      Bom dia, a nota de serviço não sai. Aparece "erro E-112" e mais nada.
+  - role: assistant
+    content: >-
+      Bom dia, Rogério. O E-112 é a prefeitura recusando o cadastro do prestador. Vou conferir sua configuração.
+  - role: user
+    content: >-
+      Pode olhar, tenho três carros para entregar hoje.
+  - role: assistant
+    content: >-
+      Achei: a inscrição municipal foi cadastrada com um dígito errado. Corrigi o número. Pode tentar emitir de novo?
+  - role: user
+    content: >-
+      Saiu a nota! Era só isso?
+  - role: assistant
+    content: >-
+      Era isso. Resolvido: o erro E-112 foi causado pela inscrição municipal cadastrada errada, e já está corrigida.
+  - role: user
+    content: >-
+      Beleza, obrigado.
+  - role: assistant
+    content: >-
+      Disponha!

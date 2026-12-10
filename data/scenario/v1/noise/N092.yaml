@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N092
+date: 2026-04-02
+agent: suporte
+tenant: T5
+user: nunes
+title: Cadastro de fornecedor
+noise: true
+turns:
+- role: user
+  content: Preciso cadastrar a editora como fornecedor.
+- role: assistant
+  content: Vá em Cadastros > Fornecedores > Novo. Nome, telefone e prazo de entrega bastam para começar.
+- role: user
+  content: Dá para ligar o fornecedor aos itens que ele entrega?
+- role: assistant
+  content: 'Dá: na aba Itens do fornecedor, marque os produtos. Assim o pedido de compra já sai sugerido.'
+- role: user
+  content: Ótimo, isso vai ajudar nas compras.
+- role: assistant
+  content: Com certeza.

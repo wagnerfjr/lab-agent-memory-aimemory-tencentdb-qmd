@@ -1,0 +1,38 @@
+id: S06
+date: 2026-03-02
+agent: comercial
+tenant: T1
+user: juliana
+title: Upgrade da padaria para o Pro
+turns:
+  - role: user
+    content: >-
+      Oi, eu sou a Juliana, filha do Marcos. Agora sou eu que cuido da gestão da Padaria Trigo Dourado.
+  - role: assistant
+    content: >-
+      Olá, Juliana! Prazer. A partir de agora você é o contato principal da padaria?
+  - role: user
+    content: >-
+      Sim, meu pai está se afastando. E temos novidade: abrimos a terceira loja, no bairro Jardim das Flores.
+  - role: assistant
+    content: >-
+      Parabéns! Com 3 lojas é preciso sair do plano Básico e ir para o plano Pro.
+  - role: user
+    content: >-
+      Pode fazer o upgrade para o Pro. Tem algum desconto por já sermos clientes?
+  - role: assistant
+    content: >-
+      Tem sim: aplico 5% de desconto de fidelidade no Pro. O upgrade vale a partir de hoje, mantendo
+      o contrato NMB-7Q41 e o vencimento no dia 10.
+  - role: user
+    content: >-
+      Ótimo. Outra coisa: prefiro que falem comigo por e-mail, não por WhatsApp.
+  - role: assistant
+    content: >-
+      Anotado: o contato agora é a Juliana e o canal preferido passa a ser o e-mail.
+  - role: user
+    content: >-
+      Obrigada!
+  - role: assistant
+    content: >-
+      Nós que agradecemos. Boa sorte com a loja nova.

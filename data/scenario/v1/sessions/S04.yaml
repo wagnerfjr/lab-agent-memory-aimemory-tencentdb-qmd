@@ -1,0 +1,33 @@
+id: S04
+date: 2026-02-12
+agent: suporte
+tenant: T2
+user: helena
+title: Importação de pacientes com acentos quebrados
+turns:
+  - role: user
+    content: >-
+      Oi, tentei importar a planilha de pacientes e os nomes ficaram cheios de símbolos estranhos.
+      "João" virou "JoÃ£o".
+  - role: assistant
+    content: >-
+      Isso é problema de codificação do arquivo CSV: os acentos quebram quando o arquivo não está em UTF-8.
+      Como a planilha foi gerada?
+  - role: user
+    content: >-
+      Exportei do sistema antigo e abri no Excel antes de mandar.
+  - role: assistant
+    content: >-
+      Então faça assim: no Excel, Salvar como, escolha "CSV UTF-8 (delimitado por vírgulas)" e importe de novo.
+  - role: user
+    content: >-
+      Fiz, agora os nomes vieram certinhos. Foram 1.800 pacientes importados.
+  - role: assistant
+    content: >-
+      Ótimo! Resolvido: os 1.800 pacientes estão na base com os acentos corretos.
+  - role: user
+    content: >-
+      Obrigada. Já aproveito: a sincronização da agenda vocês configuram depois?
+  - role: assistant
+    content: >-
+      Sim, na etapa final da implantação.

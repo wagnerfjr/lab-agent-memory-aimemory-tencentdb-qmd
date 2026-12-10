@@ -1,0 +1,64 @@
+# TDAI Gateway (MemoryCore) · LAB02 configuração 2a: de fábrica.
+#
+# Partiu de MemoryCore/tdai-gateway.standalone.yaml (tag v2.0.4). Mudanças, e só estas:
+#   - server.host 0.0.0.0 (dentro do contêiner; a porta publicada é só 127.0.0.1)
+#   - data.baseDir no volume do contêiner
+#   - llm aponta para o proxy de medição (meter) com o modelo barato do LAB
+#   - sem a lista upstream.supportedAgents (é do MemoryProxy, que não usamos)
+# Todo o resto (pipeline, extração, persona, recall, BM25, embedding desligado) é o valor de fábrica.
+# Segredos NÃO ficam aqui: TDAI_GATEWAY_API_KEY e TDAI_LLM_API_KEY vêm do ambiente (env vence o yaml).
+
+deployMode: standalone
+stateBackend: "local"
+
+server:
+  port: 8420
+  host: "0.0.0.0"
+
+data:
+  baseDir: "/data/tdai-memory"
+
+llm:
+  baseUrl: "http://meter:8429/v1"
+  apiKey: "${TDAI_LLM_API_KEY}"
+  model: "gpt-6-luna"
+  maxTokens: 4096
+  timeoutMs: 120000
+
+memory:
+  capture:
+    enabled: true
+
+  extraction:
+    enabled: true
+    enableDedup: true
+    maxMemoriesPerSession: 20
+
+  persona:
+    triggerEveryN: 50
+    maxScenes: 15
+    triggerMode: current
+
+  pipeline:
+    everyNConversations: 5
+    enableWarmup: true
+    l1IdleTimeoutSeconds: 600
+    l2DelayAfterL1Seconds: 90
+    l2MinIntervalSeconds: 900
+    l2MaxIntervalSeconds: 3600
+
+  recall:
+    enabled: true
+    maxResults: 5
+    scoreThreshold: 0.3
+    strategy: "hybrid"
+    timeoutMs: 5000
+
+  storeBackend: "sqlite"
+
+  embedding:
+    provider: "none"               # 2a: só BM25 (a 2b liga text-embedding-3-small)
+
+  bm25:
+    enabled: true
+    language: "zh"

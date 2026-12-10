@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N005
+date: 2026-02-04
+agent: suporte
+tenant: T7
+user: costa
+title: Atendimento no feriado
+noise: true
+turns:
+- role: user
+  content: Vocês atendem no feriado?
+- role: assistant
+  content: O suporte atende em horário reduzido nos feriados, das 9h às 13h, pelo chat do sistema.
+- role: user
+  content: Beleza, a floricultura vai abrir meio período.
+- role: assistant
+  content: Qualquer urgência fora desse horário, abra um chamado que respondemos no primeiro horário útil.

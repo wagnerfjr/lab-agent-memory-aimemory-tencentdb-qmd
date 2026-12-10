@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N100
+date: 2026-04-09
+agent: suporte
+tenant: T6
+user: ramos
+title: Fechamento de caixa não bate
+noise: true
+turns:
+- role: user
+  content: O fechamento do caixa da recepção ontem deu diferença de troco.
+- role: assistant
+  content: 'Vamos conferir: alguma retirada de dinheiro (sangria) foi feita sem registrar no sistema?'
+- role: user
+  content: Acho que sim, pagaram um entregador com dinheiro do caixa.
+- role: assistant
+  content: 'É isso: registre a sangria com a data de ontem em Caixa > Movimentações e o fechamento se ajusta.'
+- role: user
+  content: Registrei e bateu.
+- role: assistant
+  content: Ótimo. Vale combinar com a equipe de sempre lançar as retiradas na hora.

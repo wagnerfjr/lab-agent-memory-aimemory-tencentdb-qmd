@@ -1,0 +1,18 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N006
+date: 2026-02-05
+agent: suporte
+tenant: T6
+user: ramos
+title: Catraca da academia
+noise: true
+turns:
+- role: user
+  content: A catraca não libera o aluno mesmo com a mensalidade paga.
+- role: assistant
+  content: A baixa do pagamento leva até 5 minutos para chegar na catraca. Se passar disso, sincronize em Acesso
+    > Atualizar.
+- role: user
+  content: Sincronizei e liberou.
+- role: assistant
+  content: Resolvido, então.

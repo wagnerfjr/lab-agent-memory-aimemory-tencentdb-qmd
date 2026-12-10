@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N087
+date: 2026-03-29
+agent: comercial
+tenant: T6
+user: ramos
+title: Contratação da academia
+noise: true
+turns:
+- role: user
+  content: Oi, aqui é o Tiago Ramos, da Academia Movimento. Quero o sistema para controlar as mensalidades.
+- role: assistant
+  content: Olá, Tiago! Contrato NMB-8D05, plano Pro, com controle de acesso por catraca.
+- role: user
+  content: Já fui cliente de vocês em outra empresa, tem desconto?
+- role: assistant
+  content: 'Tem: 5% de desconto de cliente antigo.'
+- role: user
+  content: Ótimo.
+- role: assistant
+  content: 'Registrado no contrato NMB-8D05: 5% de desconto de cliente antigo.'

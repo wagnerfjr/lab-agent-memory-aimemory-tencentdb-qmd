@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N017
+date: 2026-02-14
+agent: suporte
+tenant: T2
+user: otávio
+title: Cópia de segurança dos dados
+noise: true
+turns:
+- role: user
+  content: Vocês fazem cópia de segurança dos meus dados?
+- role: assistant
+  content: 'Ficam: tudo fica na nuvem, com cópia automática diária. Nada fica só no computador.'
+- role: user
+  content: E se eu quiser uma cópia minha?
+- role: assistant
+  content: Em Configurações > Exportar dá para baixar uma planilha com cadastros e movimentações quando quiser.
+- role: user
+  content: Baixei, abriu certinho.
+- role: assistant
+  content: Ótimo. Guarde em local seguro, porque ela tem dados dos seus clientes.

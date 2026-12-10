@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N093
+date: 2026-04-04
+agent: suporte
+tenant: T1
+user: patrícia
+title: Comissão por atendente
+noise: true
+turns:
+- role: user
+  content: Quero ver quanto cada atendente vendeu na semana para calcular comissão.
+- role: assistant
+  content: Use o relatório Vendas por usuário, filtrando a semana. Ele mostra total e quantidade por atendente.
+- role: user
+  content: Dá para exportar?
+- role: assistant
+  content: 'Dá, no botão Exportar no canto superior: sai em planilha.'
+- role: user
+  content: Perfeito.
+- role: assistant
+  content: Disponha.

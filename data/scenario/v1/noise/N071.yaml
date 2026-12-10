@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N071
+date: 2026-03-21
+agent: comercial
+tenant: T1
+user: bruno
+title: Treinamento da equipe
+noise: true
+turns:
+- role: user
+  content: Vocês têm treinamento para a equipe nova?
+- role: assistant
+  content: Temos turmas online gratuitas toda terça às 15h, com gravação disponível depois.
+- role: user
+  content: Posso inscrever três pessoas?
+- role: assistant
+  content: Pode, quantas quiser. Te mando o link de inscrição.
+- role: user
+  content: Obrigado.
+- role: assistant
+  content: Imagina.

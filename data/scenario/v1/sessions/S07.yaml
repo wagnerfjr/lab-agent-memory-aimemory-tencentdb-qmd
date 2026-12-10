@@ -1,0 +1,26 @@
+id: S07
+date: 2026-03-05
+agent: suporte
+tenant: T2
+user: helena
+title: Implantação adiada e agenda configurada
+turns:
+  - role: user
+    content: >-
+      Oi, preciso adiar a implantação. A operadora vai trocar a internet da clínica e só termina dia 20.
+  - role: assistant
+    content: >-
+      Sem problema, Dra. Helena. Remarco a implantação de 15/03 para 22/03. Fica bom?
+  - role: user
+    content: >-
+      22/03 fica ótimo.
+  - role: assistant
+    content: >-
+      Confirmado: a nova data da implantação é 22/03, por causa da troca de internet da clínica.
+      Enquanto isso, já configurei a sincronização com o Google Agenda dos 4 dentistas.
+  - role: user
+    content: >-
+      Testei aqui e as consultas já aparecem no celular. Funcionando!
+  - role: assistant
+    content: >-
+      Ótimo, a integração com o Google Agenda está ativa. Até dia 22/03.

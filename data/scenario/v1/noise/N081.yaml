@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N081
+date: 2026-03-27
+agent: comercial
+tenant: T8
+user: mendes
+title: Contratação do restaurante
+noise: true
+turns:
+- role: user
+  content: Boa noite, aqui é o Paulo Mendes, do Restaurante Sabor da Serra.
+- role: assistant
+  content: Boa noite, Paulo! Seu contrato é o NMB-6R72. Vai usar comandas no salão?
+- role: user
+  content: Vou, e estamos abrindo uma segunda unidade no shopping.
+- role: assistant
+  content: Ótimo, o contrato NMB-6R72 já cobre as duas unidades.

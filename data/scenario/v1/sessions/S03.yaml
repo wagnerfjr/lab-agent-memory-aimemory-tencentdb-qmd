@@ -1,0 +1,38 @@
+id: S03
+date: 2026-02-10
+agent: comercial
+tenant: T2
+user: helena
+title: Contratação da clínica
+turns:
+  - role: user
+    content: >-
+      Olá, sou a Dra. Helena Prado, da Clínica Sorriso Leve. Quero contratar o sistema para a clínica.
+  - role: assistant
+    content: >-
+      Olá, Dra. Helena! Quantos profissionais vão usar a agenda?
+  - role: user
+    content: >-
+      Somos 4 dentistas e uma recepcionista. Precisamos muito de agenda, prontuário e cobrança.
+  - role: assistant
+    content: >-
+      Para isso o ideal é o plano Pro, que tem agenda por profissional e prontuário. Seu contrato
+      fica registrado como NMB-3K88.
+  - role: user
+    content: >-
+      Perfeito. Uma exigência: a agenda precisa sincronizar com o Google Agenda, todo mundo usa no celular.
+  - role: assistant
+    content: >-
+      Temos a integração com o Google Agenda no Pro. O suporte configura durante a implantação.
+  - role: user
+    content: >-
+      E quando fica tudo pronto? Quero começar a usar logo.
+  - role: assistant
+    content: >-
+      A implantação fica prevista para 15/03, já com a importação dos pacientes e a agenda sincronizada.
+  - role: user
+    content: >-
+      Combinado, 15/03 então. Pode mandar o contrato.
+  - role: assistant
+    content: >-
+      Enviado. Obrigado pela confiança, Dra. Helena.

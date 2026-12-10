@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N046
+date: 2026-03-07
+agent: suporte
+tenant: T8
+user: mendes
+title: Erro E-205 na nota do restaurante
+noise: true
+turns:
+- role: user
+  content: A nota não sai, dá erro E-205.
+- role: assistant
+  content: O E-205 indica a inscrição estadual cadastrada errada. Corrigi o dígito no cadastro.
+- role: user
+  content: Saiu agora.
+- role: assistant
+  content: Resolvido.

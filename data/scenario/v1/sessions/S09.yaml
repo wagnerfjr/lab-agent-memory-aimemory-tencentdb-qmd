@@ -1,0 +1,34 @@
+id: S09
+date: 2026-03-15
+agent: suporte
+tenant: T1
+user: juliana
+title: Relatório de vendas lento
+turns:
+  - role: user
+    content: >-
+      Oi, o relatório de vendas está demorando mais de 2 minutos para abrir.
+  - role: assistant
+    content: >-
+      Oi, Juliana. Qual período você está filtrando?
+  - role: user
+    content: >-
+      Desde a abertura da padaria, uns 2 anos, para comparar as 3 lojas.
+  - role: assistant
+    content: >-
+      É isso: o período de 2 anos com 3 lojas deixa o relatório pesado. Filtrando por mês ele abre em segundos.
+      Também abri o ticket #4412 para a equipe de produto melhorar o desempenho em períodos longos.
+  - role: user
+    content: >-
+      Entendi, por mês resolve por enquanto. Ah, e a impressora do Centro voltou a dar problema?
+      Meu pai comentou que já teve problema uma vez.
+  - role: assistant
+    content: >-
+      Pelo histórico, em fevereiro a TermoPrint TP-20 do Centro parou após uma atualização do Windows e foi
+      resolvida reinstalando o driver 3.2. Se voltar a acontecer, é o mesmo procedimento.
+  - role: user
+    content: >-
+      Por enquanto está funcionando. Obrigada.
+  - role: assistant
+    content: >-
+      Qualquer coisa, estamos aqui.

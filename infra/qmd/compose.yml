@@ -1,0 +1,25 @@
+# LAB02 · Fase 3 · QMD (projeto Compose próprio, porta só em 127.0.0.1, com limites).
+# Subir:  docker compose up -d --build
+# Parar:  docker compose down        (sem -v: modelos e índices ficam nos volumes)
+name: lab02-qmd
+
+services:
+  qmd:
+    build: .
+    image: lab02-qmd:2.9.0
+    container_name: lab02-qmd
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8181:8181"
+    volumes:
+      - qmd-cache:/cache
+      - qmd-data:/data
+    environment:
+      - QMD_FORCE_CPU=1
+    # Ajustar depois do `nproc; free -h`: 3 modelos (~2 GB) + Node.
+    mem_limit: 3g
+    cpus: ${QMD_CPUS:-2.0}
+
+volumes:
+  qmd-cache:
+  qmd-data:

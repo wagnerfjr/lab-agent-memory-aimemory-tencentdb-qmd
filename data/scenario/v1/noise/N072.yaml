@@ -1,0 +1,22 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N072
+date: 2026-03-21
+agent: suporte
+tenant: T5
+user: nunes
+title: Usuário para funcionário novo
+noise: true
+turns:
+- role: user
+  content: Aqui é Aline, do caixa. Entrou uma pessoa nova, a Mateus. Como crio o acesso dela?
+- role: assistant
+  content: 'Em Configurações > Usuários > Novo. Escolha o perfil: Operador só vende; Gerente vê relatórios e ajusta
+    preços.'
+- role: user
+  content: Coloca como Operador por enquanto.
+- role: assistant
+  content: 'Feito: Mateus criada como Operador. Ela recebe o convite e define o próprio acesso no primeiro login.'
+- role: user
+  content: Valeu.
+- role: assistant
+  content: Disponha.

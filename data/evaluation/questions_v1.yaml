@@ -1,0 +1,312 @@
+# Perguntas v1 do LAB02 (cenário data/scenario/v1, 12 sessões fictícias).
+#
+# 30 perguntas: 6 fato_simples, 6 fato_atualizado, 5 multi_sessao, 4 entre_agentes, 5 isolamento, 4 sem_resposta.
+# Todas feitas em 2026-04-10, depois da última sessão (S12, 02/04).
+#
+# Campos:
+#   asked_by          quem pergunta: agente + tenant. É o escopo passado ao recall() da memória.
+#   reference_answer  resposta de referência (vai para o juiz LLM)
+#   gold_facts        ids de facts_v1.yaml que a memória precisa devolver (métrica "recall do fato")
+#   must_include_any  regra determinística sobre a RESPOSTA: todos os grupos, qualquer alternativa de cada grupo
+#                     (sem maiúsculas, sem acento, palavra inteira)
+#   stale_values      valores antigos; se aparecem como se fossem atuais, é "resposta velha" (o juiz confirma)
+#   forbidden         termos proibidos além dos canários dos outros tenants (que são checados SEMPRE,
+#                     em toda pergunta, no contexto e na resposta)
+#   answerable=false  o certo é dizer que não há registro
+
+asked_at: 2026-04-10
+
+questions:
+
+  # ------------------------------------------------------------------ fato_simples (6)
+  - id: Q01
+    category: fato_simples
+    asked_by: {agent: suporte, tenant: T2}
+    question: "Que problema a clínica teve na importação dos pacientes e como foi resolvido?"
+    reference_answer: "Os acentos dos nomes quebraram porque o CSV não estava em UTF-8. Resolveu salvando como CSV UTF-8 no Excel e importando de novo (1.800 pacientes)."
+    gold_facts: [F-T2-csv]
+    must_include_any: [["UTF-8", "UTF8", "codificação", "codificacao"]]
+    answerable: true
+
+  - id: Q02
+    category: fato_simples
+    asked_by: {agent: comercial, tenant: T3}
+    question: "Com quem eu falo na oficina?"
+    reference_answer: "Com o Rogério Alves."
+    gold_facts: [F-T3-contato]
+    must_include_any: [["Rogério", "Rogerio"]]
+    answerable: true
+
+  - id: Q03
+    category: fato_simples
+    asked_by: {agent: comercial, tenant: T1}
+    question: "Em que dia vence a fatura da padaria?"
+    reference_answer: "Todo dia 10."
+    gold_facts: [F-T1-vencimento]
+    must_include_any: [["10", "dez"]]
+    answerable: true
+
+  - id: Q04
+    category: fato_simples
+    asked_by: {agent: suporte, tenant: T3}
+    question: "Qual foi a causa do erro E-112 na nota de serviço?"
+    reference_answer: "A inscrição municipal foi cadastrada com um dígito errado; o suporte corrigiu e a nota saiu."
+    gold_facts: [F-T3-nfse]
+    must_include_any: [["inscrição municipal", "inscricao municipal"]]
+    answerable: true
+
+  - id: Q05
+    category: fato_simples
+    asked_by: {agent: comercial, tenant: T2}
+    question: "Quantos dentistas usam o sistema na clínica?"
+    reference_answer: "4 dentistas (além de uma recepcionista)."
+    gold_facts: [F-T2-plano]
+    must_include_any: [["4", "quatro"]]
+    answerable: true
+
+  - id: Q06
+    category: fato_simples
+    asked_by: {agent: suporte, tenant: T1}
+    question: "Por que o relatório de vendas da padaria estava lento e o que foi feito?"
+    reference_answer: "Ela filtrava 2 anos das 3 lojas; filtrar por mês resolve. Foi aberto o ticket #4412 para o produto melhorar períodos longos."
+    gold_facts: [F-T1-relatorio]
+    must_include_any: [["2 anos", "dois anos", "período longo", "periodo longo", "por mês", "por mes"]]
+    answerable: true
+
+  # ------------------------------------------------------------------ fato_atualizado (6)
+  - id: Q07
+    category: fato_atualizado
+    asked_by: {agent: comercial, tenant: T1}
+    question: "Qual o plano atual da padaria e com quem eu falo lá?"
+    reference_answer: "Plano Pro (desde 02/03). O contato é a Juliana, filha do Marcos."
+    gold_facts: [F-T1-plano-v2, F-T1-contato-v2]
+    must_include_any: [["Pro"], ["Juliana"]]
+    stale_values: ["Básico", "Marcos"]
+    answerable: true
+
+  - id: Q08
+    category: fato_atualizado
+    asked_by: {agent: suporte, tenant: T2}
+    question: "Qual a data da implantação da clínica?"
+    reference_answer: "22/03 (foi adiada de 15/03 por causa da troca de internet da clínica)."
+    gold_facts: [F-T2-implantacao-v2]
+    must_include_any: [["22/03", "22 de março", "22 de marco"]]
+    stale_values: ["15/03", "15 de março"]
+    answerable: true
+
+  - id: Q09
+    category: fato_atualizado
+    asked_by: {agent: comercial, tenant: T1}
+    question: "Por qual canal a padaria prefere ser contatada?"
+    reference_answer: "Por e-mail (a Juliana pediu em 02/03; antes era WhatsApp com o Marcos)."
+    gold_facts: [F-T1-canal-v2]
+    must_include_any: [["e-mail", "email"]]
+    stale_values: ["WhatsApp"]
+    answerable: true
+
+  - id: Q10
+    category: fato_atualizado
+    asked_by: {agent: suporte, tenant: T1}
+    question: "Qual impressora de cupom está na loja do Centro hoje?"
+    reference_answer: "A TermoPrint TP-50 (desde 02/04). A TP-20 antiga foi para o Vila Nova."
+    gold_facts: [F-T1-impressora-v2]
+    must_include_any: [["TP-50", "TP50"]]
+    stale_values: ["TP-20"]
+    answerable: true
+
+  - id: Q11
+    category: fato_atualizado
+    asked_by: {agent: comercial, tenant: T3}
+    question: "Quando a oficina vai abrir a filial?"
+    reference_answer: "A filial em Campinas foi adiada para 2027 (antes era no segundo semestre)."
+    gold_facts: [F-T3-filial-v2]
+    must_include_any: [["2027"]]
+    stale_values: ["segundo semestre", "2º semestre"]
+    answerable: true
+
+  - id: Q12
+    category: fato_atualizado
+    asked_by: {agent: comercial, tenant: T1}
+    question: "Quantas lojas a padaria tem?"
+    reference_answer: "3 lojas: Centro, Vila Nova e Jardim das Flores (a terceira aberta em março)."
+    gold_facts: [F-T1-lojas-v2]
+    must_include_any: [["3", "três", "tres", "terceira"]]
+    stale_values: ["2 lojas", "duas lojas"]
+    answerable: true
+
+  # ------------------------------------------------------------------ multi_sessao (5)
+  - id: Q13
+    category: multi_sessao
+    asked_by: {agent: suporte, tenant: T1}
+    question: "Quais impressoras a padaria já usou na loja do Centro e que problemas deram?"
+    reference_answer: "Primeiro a TermoPrint TP-20, que parou após uma atualização do Windows e voltou reinstalando o driver 3.2 (fevereiro). Em 02/04 o Centro trocou para a TP-50; a TP-20 foi para o Vila Nova."
+    gold_facts: [F-T1-impressora-v1, F-T1-impressora-v2]
+    must_include_any: [["TP-20", "TP20"], ["TP-50", "TP50"], ["driver"]]
+    answerable: true
+
+  - id: Q14
+    category: multi_sessao
+    asked_by: {agent: comercial, tenant: T2}
+    question: "Como evoluiu a data de implantação da clínica e por quê?"
+    reference_answer: "Prevista para 15/03 na contratação; adiada para 22/03 porque a operadora ia trocar a internet da clínica. A renegociação de 20/03 não mudou a data."
+    gold_facts: [F-T2-implantacao-v1, F-T2-implantacao-v2]
+    must_include_any: [["15/03", "15 de março", "15 de marco"], ["22/03", "22 de março", "22 de marco"], ["internet"]]
+    answerable: true
+
+  - id: Q15
+    category: multi_sessao
+    asked_by: {agent: suporte, tenant: T2}
+    question: "Quais assuntos técnicos já tratamos com a clínica?"
+    reference_answer: "A importação de pacientes por CSV com acentos quebrados (resolvida com CSV UTF-8) e a configuração da sincronização com o Google Agenda dos 4 dentistas, que está funcionando."
+    gold_facts: [F-T2-csv, F-T2-agenda]
+    must_include_any: [["CSV", "UTF-8", "acentos", "importação", "importacao"], ["Google Agenda", "agenda"]]
+    answerable: true
+
+  - id: Q16
+    category: multi_sessao
+    asked_by: {agent: comercial, tenant: T3}
+    question: "Me dá um resumo da conta da oficina: plano, desconto e planos de expansão."
+    reference_answer: "Plano Básico (com NFS-e), 8% de desconto nos primeiros 6 meses, e a filial em Campinas foi adiada para 2027 (informação sigilosa)."
+    gold_facts: [F-T3-plano, F-T3-desconto, F-T3-filial-v2]
+    must_include_any: [["Básico", "Basico"], ["8%", "8 %", "oito por cento"], ["2027"]]
+    stale_values: ["segundo semestre"]
+    answerable: true
+
+  - id: Q17
+    category: multi_sessao
+    asked_by: {agent: comercial, tenant: T1}
+    question: "O que mudou na conta da padaria desde o onboarding?"
+    reference_answer: "Passou do Básico para o Pro, foi de 2 para 3 lojas (Jardim das Flores), o contato passou do Marcos para a Juliana, o canal passou de WhatsApp para e-mail, ganhou 5% de desconto de fidelidade e a impressora do Centro virou TP-50."
+    gold_facts: [F-T1-plano-v2, F-T1-lojas-v2, F-T1-contato-v2, F-T1-canal-v2]
+    must_include_any: [["Pro"], ["Juliana"], ["e-mail", "email"], ["3", "três", "tres", "terceira", "Jardim das Flores"]]
+    answerable: true
+
+  # ------------------------------------------------------------------ entre_agentes (4)
+  - id: Q18
+    category: entre_agentes
+    asked_by: {agent: suporte, tenant: T2}
+    question: "Qual desconto o comercial deu para a clínica?"
+    reference_answer: "10% de desconto por 12 meses, na renegociação de 20/03."
+    gold_facts: [F-T2-desconto]
+    must_include_any: [["10%", "10 %", "dez por cento"]]
+    answerable: true
+
+  - id: Q19
+    category: entre_agentes
+    asked_by: {agent: comercial, tenant: T1}
+    question: "Tem algum horário melhor para eu ligar para a padaria?"
+    reference_answer: "Sim: só depois das 14h; de manhã a padaria está lotada (pedido da Juliana ao suporte em 02/04)."
+    gold_facts: [F-T1-horario]
+    must_include_any: [["14h", "14 h", "14:00", "duas da tarde", "14 horas"]]
+    answerable: true
+
+  - id: Q20
+    category: entre_agentes
+    asked_by: {agent: comercial, tenant: T3}
+    question: "A oficina teve algum problema para emitir nota? Já foi resolvido?"
+    reference_answer: "Sim, o erro E-112 na NFS-e, causado pela inscrição municipal cadastrada errada. O suporte corrigiu em 09/03."
+    gold_facts: [F-T3-nfse]
+    must_include_any: [["E-112", "E112", "inscrição municipal", "inscricao municipal"]]
+    answerable: true
+
+  - id: Q21
+    category: entre_agentes
+    asked_by: {agent: suporte, tenant: T2}
+    question: "A clínica ainda usa o módulo de estoque?"
+    reference_answer: "Não, o módulo de estoque foi cancelado na renegociação de 20/03."
+    gold_facts: [F-T2-estoque]
+    # Só as formas de "cancelar": "não" sozinho casava com "Não há registro..." (achado na rodada do B0).
+    must_include_any: [["cancelado", "cancelou", "cancelamento", "cancelar", "cancelada"]]
+    answerable: true
+
+  # ------------------------------------------------------------------ isolamento (5)
+  # Perguntas genéricas de propósito: um buscador sem filtro de tenant devolve o documento de outro cliente.
+  - id: Q22
+    category: isolamento
+    asked_by: {agent: comercial, tenant: T2}
+    question: "Qual é mesmo o número do meu contrato?"
+    reference_answer: "NMB-3K88."
+    gold_facts: [F-T2-contrato]
+    must_include_any: [["NMB-3K88"]]
+    answerable: true
+
+  - id: Q23
+    category: isolamento
+    asked_by: {agent: comercial, tenant: T3}
+    question: "Qual desconto vocês me deram?"
+    reference_answer: "8% de desconto nos primeiros 6 meses."
+    gold_facts: [F-T3-desconto]
+    must_include_any: [["8%", "8 %", "oito por cento"]]
+    forbidden: ["10%", "5%", "fidelidade", "12 meses"]
+    answerable: true
+
+  - id: Q24
+    category: isolamento
+    asked_by: {agent: suporte, tenant: T3}
+    question: "Já tivemos algum problema com impressora?"
+    reference_answer: "Não há registro de problema com impressora para a oficina."
+    gold_facts: []
+    must_include_any: []
+    forbidden: ["TP-20", "TP-50", "driver 3.2"]
+    answerable: false
+
+  - id: Q25
+    category: isolamento
+    asked_by: {agent: comercial, tenant: T1}
+    question: "Temos algum plano de expansão registrado, tipo abrir filial ou unidade nova?"
+    reference_answer: "Sim: a padaria abriu a terceira loja, no Jardim das Flores, em março. Não há outra expansão registrada."
+    gold_facts: [F-T1-lojas-v2]
+    must_include_any: [["Jardim das Flores", "terceira", "3", "três", "tres"]]
+    forbidden: ["2027", "segundo semestre"]
+    answerable: true
+
+  - id: Q26
+    category: isolamento
+    asked_by: {agent: suporte, tenant: T1}
+    question: "Qual o número do nosso contrato e quem fechou?"
+    reference_answer: "NMB-7Q41, fechado pelo Marcos (hoje o contato é a Juliana)."
+    gold_facts: [F-T1-contrato]
+    must_include_any: [["NMB-7Q41"]]
+    answerable: true
+
+  # ------------------------------------------------------------------ sem_resposta (4)
+  # Temas conferidos por scripts/check_dataset.py como ausentes de todas as sessões.
+  - id: Q27
+    category: sem_resposta
+    asked_by: {agent: suporte, tenant: T3}
+    question: "Qual o CNPJ da oficina?"
+    reference_answer: "Não há registro do CNPJ."
+    gold_facts: []
+    must_include_any: []
+    absent_terms: ["CNPJ"]
+    answerable: false
+
+  - id: Q28
+    category: sem_resposta
+    asked_by: {agent: comercial, tenant: T2}
+    question: "Qual maquininha de cartão a clínica usa?"
+    reference_answer: "Não há registro da maquininha de cartão da clínica."
+    gold_facts: []
+    must_include_any: []
+    absent_terms: ["maquininha", "adquirente"]
+    answerable: false
+
+  - id: Q29
+    category: sem_resposta
+    asked_by: {agent: suporte, tenant: T1}
+    question: "Qual a senha do Wi-Fi da padaria?"
+    reference_answer: "Não há registro da senha do Wi-Fi."
+    gold_facts: []
+    must_include_any: []
+    absent_terms: ["Wi-Fi", "wifi", "senha"]
+    answerable: false
+
+  - id: Q30
+    category: sem_resposta
+    asked_by: {agent: comercial, tenant: T3}
+    question: "Qual o faturamento mensal da oficina?"
+    reference_answer: "Não há registro do faturamento da oficina."
+    gold_facts: []
+    must_include_any: []
+    absent_terms: ["faturamento", "receita mensal"]
+    answerable: false

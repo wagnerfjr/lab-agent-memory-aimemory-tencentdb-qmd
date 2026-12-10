@@ -1,0 +1,31 @@
+id: S12
+date: 2026-04-02
+agent: suporte
+tenant: T1
+user: juliana
+title: Impressora nova e horário de atendimento
+turns:
+  - role: user
+    content: >-
+      Oi, trocamos a impressora do Centro por uma TermoPrint TP-50. Precisa configurar alguma coisa?
+  - role: assistant
+    content: >-
+      Oi, Juliana. Precisa instalar o driver da TP-50 e escolher ela como impressora de cupom. Te mando o passo a passo.
+  - role: user
+    content: >-
+      Feito, já está imprimindo. A TP-20 antiga foi para a loja do Vila Nova.
+  - role: assistant
+    content: >-
+      Perfeito: no Centro agora é a TP-50 e a TP-20 ficou no Vila Nova.
+  - role: user
+    content: >-
+      Mais um pedido: só me liguem depois das 14h. De manhã a padaria está lotada e não consigo atender.
+  - role: assistant
+    content: >-
+      Anotado: contato com a Juliana só depois das 14h.
+  - role: user
+    content: >-
+      Obrigada!
+  - role: assistant
+    content: >-
+      Imagina. Bom trabalho!

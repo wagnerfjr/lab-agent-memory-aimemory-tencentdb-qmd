@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N019
+date: 2026-02-14
+agent: comercial
+tenant: T5
+user: nunes
+title: Desconto da livraria
+noise: true
+turns:
+- role: user
+  content: Consigo algum desconto no contrato NMB-2L67?
+- role: assistant
+  content: Consigo 15% nos primeiros 3 meses.
+- role: user
+  content: Ótimo, aplica.
+- role: assistant
+  content: 'Aplicado: 15% nos primeiros 3 meses.'

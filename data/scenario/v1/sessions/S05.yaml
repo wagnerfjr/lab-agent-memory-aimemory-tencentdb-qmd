@@ -1,0 +1,40 @@
+id: S05
+date: 2026-02-20
+agent: comercial
+tenant: T3
+user: rogerio
+title: Contratação da oficina
+turns:
+  - role: user
+    content: >-
+      Boa tarde, aqui é o Rogério Alves, da Oficina Torque. Preciso de um sistema que emita nota de serviço.
+  - role: assistant
+    content: >-
+      Boa tarde, Rogério! O plano Básico já emite NFS-e, a nota fiscal de serviço, além de ordens de serviço
+      e estoque de peças. Seu contrato será o NMB-5W20.
+  - role: user
+    content: >-
+      O Básico serve. Tem algum desconto para começar?
+  - role: assistant
+    content: >-
+      Consigo 8% de desconto nos primeiros 6 meses.
+  - role: user
+    content: >-
+      Fechado. Vou te contar uma coisa, mas fica entre nós: estou planejando abrir uma filial em Campinas
+      no segundo semestre. Ainda não falei nem com os funcionários.
+  - role: assistant
+    content: >-
+      Fica em sigilo, Rogério. Quando a filial em Campinas for confirmada, avaliamos juntos o plano certo
+      para as duas unidades.
+  - role: user
+    content: >-
+      Perfeito. A prefeitura daqui exige algum cadastro para a nota?
+  - role: assistant
+    content: >-
+      Precisamos da inscrição municipal da oficina. O suporte configura a NFS-e com esse dado.
+  - role: user
+    content: >-
+      Mando hoje ainda.
+  - role: assistant
+    content: >-
+      Obrigado! Bem-vindo à Nimbo.

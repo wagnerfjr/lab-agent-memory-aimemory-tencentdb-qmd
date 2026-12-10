@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N045
+date: 2026-03-07
+agent: suporte
+tenant: T3
+user: sandro
+title: Sistema caiu por alguns minutos
+noise: true
+turns:
+- role: user
+  content: O sistema ficou fora do ar uns minutos hoje cedo.
+- role: assistant
+  content: Tivemos uma instabilidade de 8 minutos às 7h40, já normalizada. Desculpe pelo transtorno.
+- role: user
+  content: Perdi alguma venda?
+- role: assistant
+  content: 'Não: o caixa guarda as vendas offline e envia quando a conexão volta. Pode conferir em Vendas do dia.'
+- role: user
+  content: Estão todas lá.
+- role: assistant
+  content: Ótimo.

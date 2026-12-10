@@ -1,0 +1,32 @@
+id: S10
+date: 2026-03-20
+agent: comercial
+tenant: T2
+user: helena
+title: Renegociação da clínica
+turns:
+  - role: user
+    content: >-
+      Oi, queria rever o valor. O módulo de estoque a gente quase não usa.
+  - role: assistant
+    content: >-
+      Entendo, Dra. Helena. Posso cancelar o módulo de estoque e reduzir a mensalidade. Além disso,
+      se renovar agora por 12 meses, consigo 10% de desconto.
+  - role: user
+    content: >-
+      Os dois então: cancela o estoque e aplica os 10%.
+  - role: assistant
+    content: >-
+      Feito: módulo de estoque cancelado e 10% de desconto por 12 meses no contrato NMB-3K88.
+  - role: user
+    content: >-
+      Isso muda a data da implantação?
+  - role: assistant
+    content: >-
+      Não, continua em 22/03.
+  - role: user
+    content: >-
+      Ótimo, obrigada.
+  - role: assistant
+    content: >-
+      Eu que agradeço.

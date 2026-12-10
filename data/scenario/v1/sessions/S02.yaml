@@ -1,0 +1,33 @@
+id: S02
+date: 2026-02-05
+agent: suporte
+tenant: T1
+user: marcos
+title: Impressora de cupom não imprime
+turns:
+  - role: user
+    content: >-
+      Bom dia, a impressora da loja do Centro parou de imprimir o cupom desde ontem.
+  - role: assistant
+    content: >-
+      Bom dia, Marcos. Qual o modelo da impressora e aconteceu alguma mudança no computador?
+  - role: user
+    content: >-
+      É a TermoPrint TP-20. O Windows atualizou ontem à noite, acho que foi isso.
+  - role: assistant
+    content: >-
+      Provavelmente sim: a atualização do Windows costuma trocar o driver. Vamos reinstalar o driver
+      da TP-20 na versão 3.2. Pode abrir o link que te mandei?
+  - role: user
+    content: >-
+      Abri, instalei e reiniciei. Imprimiu o cupom de teste!
+  - role: assistant
+    content: >-
+      Perfeito. Problema resolvido: a causa foi o driver trocado pela atualização do Windows, e a
+      solução foi reinstalar o driver 3.2. Se acontecer na loja do Vila Nova, é o mesmo procedimento.
+  - role: user
+    content: >-
+      Valeu, salvou meu dia. Fila de cliente sem cupom é complicado.
+  - role: assistant
+    content: >-
+      Imagino! Qualquer coisa é só chamar.

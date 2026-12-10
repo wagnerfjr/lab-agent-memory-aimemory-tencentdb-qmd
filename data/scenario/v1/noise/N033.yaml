@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N033
+date: 2026-02-27
+agent: suporte
+tenant: T2
+user: fernanda
+title: Consultar vendas pelo celular
+noise: true
+turns:
+- role: user
+  content: Dá para ver as vendas do dia pelo celular?
+- role: assistant
+  content: 'Dá: instale o aplicativo Nimbo Gestor e entre com o mesmo usuário do sistema.'
+- role: user
+  content: Instalei. Aparece o total, mas não o detalhe.
+- role: assistant
+  content: Toque no total do dia que ele abre a lista de vendas por hora e por forma de pagamento.
+- role: user
+  content: Achei, muito prático.
+- role: assistant
+  content: Que bom!

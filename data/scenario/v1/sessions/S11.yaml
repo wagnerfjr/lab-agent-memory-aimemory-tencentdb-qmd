@@ -1,0 +1,31 @@
+id: S11
+date: 2026-03-28
+agent: comercial
+tenant: T3
+user: rogerio
+title: Filial adiada
+turns:
+  - role: user
+    content: >-
+      Oi, lembra que comentei da filial? Mudou o plano.
+  - role: assistant
+    content: >-
+      Lembro, Rogério, a filial em Campinas. O que mudou?
+  - role: user
+    content: >-
+      O ponto que eu queria foi alugado por outra pessoa. Adiei a filial para 2027.
+  - role: assistant
+    content: >-
+      Entendido: a filial em Campinas fica adiada para 2027. Por enquanto seguimos com a oficina atual no plano Básico.
+  - role: user
+    content: >-
+      Isso. E o desconto continua?
+  - role: assistant
+    content: >-
+      Continua: 8% até completar os primeiros 6 meses de contrato.
+  - role: user
+    content: >-
+      Beleza, valeu.
+  - role: assistant
+    content: >-
+      Abraço!

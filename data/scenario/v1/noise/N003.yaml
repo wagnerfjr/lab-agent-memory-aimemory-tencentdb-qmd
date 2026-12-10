@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N003
+date: 2026-02-03
+agent: suporte
+tenant: T4
+user: gustavo
+title: Cadastro de clientes
+noise: true
+turns:
+- role: user
+  content: Dá para importar a lista de clientes que eu tenho no caderno?
+- role: assistant
+  content: Se você passar para uma planilha com nome e telefone, importamos em Cadastros > Clientes > Importar.
+- role: user
+  content: São uns cem nomes, vou digitar na planilha.
+- role: assistant
+  content: Ótimo. Depois de importar, dá para ver o histórico de compras de cada um.

@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N059
+date: 2026-03-14
+agent: suporte
+tenant: T5
+user: aline
+title: Cadastro de box de romances
+noise: true
+turns:
+- role: user
+  content: Como eu cadastro um item novo? Quero colocar box de romances no sistema.
+- role: assistant
+  content: Vá em Cadastros > Itens > Novo. Preencha nome, unidade e preço de venda; o código de barras é opcional.
+- role: user
+  content: E se eu não souber o custo ainda?
+- role: assistant
+  content: Pode deixar o custo em branco e completar depois. O sistema só avisa que a margem fica sem cálculo.
+- role: user
+  content: Pronto, apareceu na lista.
+- role: assistant
+  content: Perfeito. Ele já pode ser vendido no caixa.

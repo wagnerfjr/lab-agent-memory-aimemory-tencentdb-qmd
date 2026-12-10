@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N047
+date: 2026-03-08
+agent: suporte
+tenant: T3
+user: lúcia
+title: Arquivos para o contador
+noise: true
+turns:
+- role: user
+  content: O contador pediu os arquivos do mês. O que eu mando?
+- role: assistant
+  content: Em Fiscal > Exportar para contabilidade, escolha o período e baixe o pacote com os XML das notas.
+- role: user
+  content: Ele recebe direto?
+- role: assistant
+  content: Se você cadastrar o contato do contador, o sistema envia o pacote todo começo de mês automaticamente.
+- role: user
+  content: Vou cadastrar, assim não esqueço.
+- role: assistant
+  content: Boa ideia.

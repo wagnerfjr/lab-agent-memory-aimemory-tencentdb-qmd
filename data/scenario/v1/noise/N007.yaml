@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N007
+date: 2026-02-05
+agent: comercial
+tenant: T7
+user: costa
+title: Contratação da floricultura
+noise: true
+turns:
+- role: user
+  content: Olá, sou a Sílvia Costa, da Floricultura Jardim Secreto. Quero contratar o sistema.
+- role: assistant
+  content: Bem-vinda, Sílvia! Contrato NMB-4H39. A implantação fica prevista para 18/03.
+- role: user
+  content: Preciso que as entregas apareçam no Outlook do Rafael.
+- role: assistant
+  content: Temos integração com o Outlook; configuramos na implantação.

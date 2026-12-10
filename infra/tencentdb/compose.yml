@@ -1,0 +1,63 @@
+# TencentDB Agent Memory (MemoryCore, standalone + SQLite) para o LAB02, configuração 2a: de fábrica.
+#
+# Fica em /opt/lab02-tencentdb na VPS `chatbot`. Projeto Compose próprio (`name:` abaixo), volumes próprios,
+# portas só em 127.0.0.1 (o Docker ignora o UFW) e limites de CPU/RAM. Não encosta nos outros stacks da máquina
+# nem no lab02-aimemory.
+# Acesso do harness (Windows): túnel SSH  ssh -N -L 8420:127.0.0.1:8420 -L 8429:127.0.0.1:8429 chatbot
+#
+# Base: MemoryCore/Dockerfile, README.docker.md e tdai-gateway.standalone.yaml do repositório (tag v2.0.4).
+# Segredos: só no .env desta pasta (chmod 600, fora do git). O Compose lê o .env para as variáveis ${...} abaixo,
+# e cada serviço recebe SÓ as que precisa: a chave da OpenAI vai para o meter, nunca para o MemoryCore.
+
+name: lab02-tencentdb
+
+services:
+  memory-core:
+    # Versão fixa: imagem publicada em 2026-11-19, mesmo dia da tag v2.0.4 do repositório.
+    image: docker.io/agentmemory/memory-core:1.0.4
+    container_name: lab02-tencentdb
+    restart: unless-stopped
+    depends_on:
+      - meter
+    ports:
+      - "127.0.0.1:8420:8420"
+    volumes:
+      - ./tdai-gateway.yaml:/data/config/tdai-gateway.yaml:ro
+      - data:/data/tdai-memory
+    environment:
+      # Gateway exige "Authorization: Bearer <isto>" em tudo, menos GET /health.
+      - TDAI_GATEWAY_API_KEY=${TDAI_GATEWAY_API_KEY:?defina no .env}
+      # O LLM do MemoryCore é o nosso proxy de medição; esta chave só vale dentro dele.
+      - TDAI_LLM_API_KEY=${METER_CLIENT_KEY:?defina no .env}
+      # A imagem vem com 1536 MB de heap para o Node; com limite de 1 GB isso estouraria antes do GC agir.
+      - NODE_OPTIONS=--max-old-space-size=640
+    # A imagem roda TypeScript direto (tsx), o que pesa na partida. Ajustar depois de medir com docker stats.
+    mem_limit: 1g
+    cpus: 1.0
+
+  meter:
+    image: docker.io/library/python:3.12-slim
+    container_name: lab02-tencentdb-meter
+    restart: unless-stopped
+    command: ["python", "-u", "/app/meter.py"]
+    ports:
+      # Só para o harness ler GET /usage pelo túnel. /v1 também responde aqui, mas exige METER_CLIENT_KEY.
+      - "127.0.0.1:8429:8429"
+    volumes:
+      - ./meter/meter.py:/app/meter.py:ro
+      - meter-state:/state
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:?defina no .env}
+      - METER_CLIENT_KEY=${METER_CLIENT_KEY}
+      # Teto inicial (vale só na 1ª subida; depois o total fica salvo em /state e o harness ajusta via /admin/limit).
+      - METER_BUDGET_USD=0.05
+      # US$ por 1M tokens: entrada / entrada em cache / saída. Conferir na página de preços no dia.
+      - METER_PRICES=gpt-6-luna=0.10/0.01/0.50;text-embedding-3-small=0.02/0.02/0
+      # Mesmo esforço de raciocínio da 1b (comparação justa de custo).
+      - METER_REASONING_EFFORT=low
+    mem_limit: 64m
+    cpus: 0.25
+
+volumes:
+  data:
+  meter-state:

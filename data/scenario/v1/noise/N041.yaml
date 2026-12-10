@@ -1,0 +1,21 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N041
+date: 2026-03-03
+agent: suporte
+tenant: T8
+user: marta
+title: Devolução de venda
+noise: true
+turns:
+- role: user
+  content: Um cliente devolveu porção de mandioca. Como lanço a devolução?
+- role: assistant
+  content: Localize a venda em Vendas, clique em Devolver e escolha os itens. O estoque volta automaticamente.
+- role: user
+  content: E o dinheiro?
+- role: assistant
+  content: 'Você escolhe: estornar na forma de pagamento original ou gerar um crédito para o cliente.'
+- role: user
+  content: Gerei crédito, ele vai voltar semana que vem.
+- role: assistant
+  content: Certo, o crédito fica no cadastro do cliente.

@@ -1,0 +1,17 @@
+# Sessão de ruído GERADA por scripts/gen_noise.py (não editar à mão; regenere)
+id: N084
+date: 2026-03-28
+agent: suporte
+tenant: T7
+user: costa
+title: Implantação da floricultura adiada
+noise: true
+turns:
+- role: user
+  content: Vou precisar adiar a implantação, estamos reformando a loja.
+- role: assistant
+  content: Sem problema, Sílvia. Remarco de 18/03 para 25/03.
+- role: user
+  content: Combinado, 25/03.
+- role: assistant
+  content: 'Confirmado: implantação em 25/03.'
